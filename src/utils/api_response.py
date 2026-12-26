@@ -2,7 +2,7 @@ from typing import Any
 from fastapi.responses import JSONResponse
 from fastapi.encoders import jsonable_encoder
 
-class APIResponse:
+class ApiResponse:
     @staticmethod
     def success(
         message: str = "Request successful",

@@ -11,8 +11,9 @@ class ApiError(Exception):
         self.error_code = error_code
         super().__init__(message)
 
-
-async def api_error_handler(request: Request, exc: ApiError):
+#Exception is converted into JSON response
+async def api_error_handler(request: Request, exc: Exception):
+    assert isinstance(exc, ApiError) # check that the received exception is instance of ApiError
     return JSONResponse(
         status_code=exc.status_code,
         content={
